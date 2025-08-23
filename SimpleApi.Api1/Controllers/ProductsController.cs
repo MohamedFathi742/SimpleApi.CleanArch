@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SimpleApi.Application.DTOs;
 using SimpleApi.Application.Services;
 using SimpleApi.Domain.Entities;
 
@@ -17,6 +18,7 @@ public class ProductsController(IProductService productService) : ControllerBase
         return Ok(products);
     
     }
+  
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
@@ -29,6 +31,13 @@ public class ProductsController(IProductService productService) : ControllerBase
         if (product == null) return NotFound();
 
         return Ok(product);
+    }
+    [HttpGet("Pagination")]
+    public async Task<IActionResult> GetFilterd([FromQuery]ProductFilterRequest request )
+    {
+        var products = await _productService.GitFilterdAsync( request);
+        return Ok(products);
+
     }
     [HttpPost("{product}")]
     public async Task<IActionResult> AddProduct(Product product)

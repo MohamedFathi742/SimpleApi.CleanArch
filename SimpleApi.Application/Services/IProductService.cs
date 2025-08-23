@@ -1,4 +1,5 @@
-﻿using SimpleApi.Domain.Entities;
+﻿using SimpleApi.Application.DTOs;
+using SimpleApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,6 @@ public interface IProductService
     Task UpdateAsync(Product product);
     Task DeleteAsync(int id);
 
-
+    Task<PagedRespons<Product>> GitFilterdAsync(ProductFilterRequest request);
 
 }
